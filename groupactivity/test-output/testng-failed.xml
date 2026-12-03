@@ -3,17 +3,17 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="groupactivity.SampleTest">
+      <class name="groupactivity.LoginTest">
         <methods>
-          <include name="demo"/>
-          <include name="configBC"/>
           <include name="configBS"/>
           <include name="configAC"/>
           <include name="configAS"/>
+          <include name="launchBrowser"/>
           <include name="configBM"/>
           <include name="configAM"/>
+          <include name="Login"/>
         </methods>
-      </class> <!-- groupactivity.SampleTest -->
+      </class> <!-- groupactivity.LoginTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->
