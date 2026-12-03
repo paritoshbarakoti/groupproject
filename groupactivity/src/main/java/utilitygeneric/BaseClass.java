@@ -1,5 +1,8 @@
 package utilitygeneric;
 
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.firefox.FirefoxDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.AfterSuite;
@@ -9,8 +12,11 @@ import org.testng.annotations.BeforeSuite;
 
 
 public class BaseClass {
+	public WebDriver driver;
 public FileUtility fLib = new FileUtility();
-	
+public LoginPage Lp;
+
+
 	@BeforeSuite
 	public void configBS()
 	{
@@ -23,9 +29,24 @@ public FileUtility fLib = new FileUtility();
 		
 	}
 	@BeforeClass
-	public void configBC()
-	{
-		
+	
+	
+		public void launchBrowser() throws Throwable {
+			
+			
+			  String BROWSER = fLib.getDataFromPropertiesFile("browser");
+		        String url = fLib.getDataFromPropertiesFile("url");
+		  
+				if (BROWSER.equals("chrome")) {
+
+		            driver = new ChromeDriver();
+				}
+		        else {
+
+		        	  driver = new FirefoxDriver();
+		        }
+				   driver.get(url);
+				   Lp= new LoginPage(driver);
 	}
 	@AfterClass
 	public void configAC()
