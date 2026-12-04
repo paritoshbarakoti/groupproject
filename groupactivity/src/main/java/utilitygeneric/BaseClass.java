@@ -33,11 +33,15 @@ public LoginPage Lp;
 	
 		public void launchBrowser() throws Throwable {
 			
-			
-			  String BROWSER = fLib.getDataFromPropertiesFile("browser");
-		        String url = fLib.getDataFromPropertiesFile("url");
-		  
-				if (BROWSER.equals("chrome")) {
+			/*
+			 * String BROWSER = fLib.getDataFromPropertiesFile("browser"); String url =
+			 * fLib.getDataFromPropertiesFile("url");
+			 */
+		String browser = System.getProperty("browser");
+		String url = System.getProperty("url");
+		System.out.println(browser);
+		System.out.println(url);
+				if (browser.equals("chrome")) {
 
 		            driver = new ChromeDriver();
 				}
